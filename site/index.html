@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kabukye Trust</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:  #2d6a4f;
+      --green-light: #52b788;
+      --gold:   #d4a017;
+      --dark:   #1a1a2e;
+      --gray:   #6c757d;
+      --light:  #f8f9fa;
+      --white:  #ffffff;
+      --radius: 8px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 68px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo .logo-mark {
+      width: 40px;
+      height: 40px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo span {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    .nav-cta {
+      background: var(--green);
+      color: var(--white) !important;
+      padding: 0.45rem 1.2rem;
+      border-radius: var(--radius);
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--green-light) !important; color: var(--white) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--green) 0%, #1b4332 60%, var(--dark) 100%);
+      color: var(--white);
+      padding: 100px 5% 80px;
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      min-height: 80vh;
+    }
+
+    .hero-content { flex: 1; max-width: 580px; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      border-radius: 20px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero p {
+      font-size: 1.1rem;
+      opacity: 0.88;
+      margin-bottom: 2.2rem;
+      max-width: 480px;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--dark);
+      padding: 0.75rem 1.8rem;
+      border-radius: var(--radius);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212,160,23,0.4); }
+
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.6);
+      color: var(--white);
+      padding: 0.73rem 1.8rem;
+      border-radius: var(--radius);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-outline:hover { background: rgba(255,255,255,0.12); border-color: var(--white); }
+
+    .hero-image {
+      flex: 1;
+      max-width: 480px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .hero-stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .hero-stat {
+      background: rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 1.2rem 1rem;
+      text-align: center;
+    }
+
+    .hero-stat .num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-stat .label {
+      font-size: 0.78rem;
+      opacity: 0.8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 80px 5%; }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--green);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--gray);
+      font-size: 1.05rem;
+      max-width: 560px;
+    }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      background: var(--green);
+      color: var(--white);
+      padding: 50px 5%;
+    }
+
+    .stats-grid {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .stat-item .num {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--gold);
+      display: block;
+    }
+
+    .stat-item .label {
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: var(--light); }
+
+    .about-inner {
+      display: flex;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .about-text { flex: 1; }
+
+    .about-text p { color: var(--gray); margin-bottom: 1rem; }
+
+    .about-values {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .value-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .value-card .icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .value-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .value-card p { font-size: 0.85rem; color: var(--gray); margin: 0; }
+
+    /* ── PROGRAMS ── */
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+      max-width: 1100px;
+    }
+
+    .program-card {
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .program-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.14); }
+
+    .program-card-top {
+      height: 8px;
+    }
+
+    .program-card-body { padding: 1.8rem; }
+
+    .program-card .icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .program-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .program-card p  { font-size: 0.9rem; color: var(--gray); }
+
+    /* ── TESTIMONIAL ── */
+    .testimonials { background: var(--light); }
+
+    .testimonials-header { max-width: 1100px; margin: 0 auto 2.5rem; }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.8rem;
+      box-shadow: var(--shadow);
+    }
+
+    .testimonial-card p {
+      font-size: 0.95rem;
+      color: var(--dark);
+      font-style: italic;
+      margin-bottom: 1.2rem;
+    }
+
+    .testimonial-author { display: flex; align-items: center; gap: 0.8rem; }
+
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--white);
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .author-name { font-weight: 700; font-size: 0.9rem; }
+    .author-role { font-size: 0.8rem; color: var(--gray); }
+
+    /* ── GET INVOLVED ── */
+    .get-involved {
+      background: linear-gradient(135deg, var(--green) 0%, #1b4332 100%);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .get-involved .section-title { color: var(--white); }
+    .get-involved .section-sub   { color: rgba(255,255,255,0.8); margin: 0 auto 2.5rem; }
+
+    .involve-grid {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+
+    .involve-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      width: 220px;
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .involve-card:hover { background: rgba(255,255,255,0.18); }
+
+    .involve-card .icon { font-size: 2.2rem; margin-bottom: 0.8rem; display: block; }
+    .involve-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .involve-card p  { font-size: 0.82rem; opacity: 0.8; }
+
+    /* ── CONTACT ── */
+    .contact-inner {
+      display: flex;
+      gap: 4rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .contact-info { flex: 1; }
+    .contact-info h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; }
+    .contact-info p  { color: var(--gray); margin-bottom: 0.5rem; font-size: 0.95rem; }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.8rem;
+      font-size: 0.95rem;
+      color: var(--dark);
+    }
+
+    .contact-detail .ci {
+      color: var(--green);
+      font-size: 1.1rem;
+    }
+
+    .contact-form { flex: 1; }
+
+    .form-group { margin-bottom: 1.1rem; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--dark);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 1.5px solid #dde;
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+      background: var(--white);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--green);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .btn-submit {
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-submit:hover { background: var(--green-light); transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.7);
+      padding: 60px 5% 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .logo-mark {
+      width: 44px;
+      height: 44px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-brand p { font-size: 0.88rem; line-height: 1.6; max-width: 260px; }
+
+    footer h4 { color: var(--white); font-size: 0.95rem; margin-bottom: 1rem; }
+
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 0.5rem; }
+    footer ul a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    footer ul a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { flex-direction: column; padding: 60px 5%; min-height: auto; }
+      .hero-image { max-width: 100%; }
+      .about-inner { flex-direction: column; }
+      .contact-inner { flex-direction: column; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .about-values { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-mark">KT</div>
+    <span>Kabukye Trust</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Donate</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">Community Trust &middot; Uganda</span>
+    <h1>Building Stronger<br /><span>Communities</span><br />Together</h1>
+    <p>Kabukye Trust is dedicated to empowering communities through education, healthcare, and sustainable livelihoods — creating lasting change for generations to come.</p>
+    <div class="hero-actions">
+      <a href="#programs" class="btn-primary">Our Programs</a>
+      <a href="#about" class="btn-outline">Learn More</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-card">
+      <div class="hero-stat-grid">
+        <div class="hero-stat">
+          <span class="num">5K+</span>
+          <span class="label">Lives Reached</span>
+        </div>
+        <div class="hero-stat">
+          <span class="num">12</span>
+          <span class="label">Villages</span>
+        </div>
+        <div class="hero-stat">
+          <span class="num">8</span>
+          <span class="label">Programs</span>
+        </div>
+        <div class="hero-stat">
+          <span class="num">15+</span>
+          <span class="label">Years Active</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip" id="impact">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <span class="num">5,000+</span>
+      <span class="label">Community Members Supported</span>
+    </div>
+    <div class="stat-item">
+      <span class="num">1,200</span>
+      <span class="label">Children in Education</span>
+    </div>
+    <div class="stat-item">
+      <span class="num">340</span>
+      <span class="label">Families in Livelihood Programs</span>
+    </div>
+    <div class="stat-item">
+      <span class="num">98%</span>
+      <span class="label">Program Satisfaction Rate</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <span class="section-tag">About Us</span>
+      <h2 class="section-title">Rooted in Community,<br />Driven by Purpose</h2>
+      <p>Kabukye Trust was founded with a simple belief: that every person deserves the opportunity to thrive. We work alongside local communities to understand their needs and co-create solutions that endure.</p>
+      <p>Our approach is holistic — addressing education, health, and economic empowerment together, because lasting change requires addressing the whole person and the whole community.</p>
+      <p>We are transparent, accountable, and deeply committed to the people we serve. Every shilling donated is directed where it matters most.</p>
+    </div>
+    <div class="about-values">
+      <div class="value-card">
+        <span class="icon">🤝</span>
+        <h4>Partnership</h4>
+        <p>We work with communities, not for them.</p>
+      </div>
+      <div class="value-card">
+        <span class="icon">🌱</span>
+        <h4>Sustainability</h4>
+        <p>Programs designed for long-term impact.</p>
+      </div>
+      <div class="value-card">
+        <span class="icon">🔍</span>
+        <h4>Transparency</h4>
+        <p>Open books and clear accountability.</p>
+      </div>
+      <div class="value-card">
+        <span class="icon">❤️</span>
+        <h4>Compassion</h4>
+        <p>People-first in everything we do.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <span class="section-tag">What We Do</span>
+  <h2 class="section-title">Our Programs</h2>
+  <p class="section-sub">From classrooms to clinics to farms, our programs address the interconnected challenges facing communities in Kabukye.</p>
+  <div class="programs-grid">
+
+    <div class="program-card">
+      <div class="program-card-top" style="background: var(--green);"></div>
+      <div class="program-card-body">
+        <div class="icon-wrap" style="background:#e8f5e9;">📚</div>
+        <h3>Education Support</h3>
+        <p>Scholarships, school supplies, and mentorship programs ensuring every child can access quality education.</p>
+      </div>
+    </div>
+
+    <div class="program-card">
+      <div class="program-card-top" style="background: #2196f3;"></div>
+      <div class="program-card-body">
+        <div class="icon-wrap" style="background:#e3f2fd;">🏥</div>
+        <h3>Community Health</h3>
+        <p>Mobile health clinics, maternal care, and health education to strengthen community wellbeing.</p>
+      </div>
+    </div>
+
+    <div class="program-card">
+      <div class="program-card-top" style="background: var(--gold);"></div>
+      <div class="program-card-body">
+        <div class="icon-wrap" style="background:#fff8e1;">🌾</div>
+        <h3>Livelihoods</h3>
+        <p>Vocational training, microfinance, and agricultural support helping families build sustainable income.</p>
+      </div>
+    </div>
+
+    <div class="program-card">
+      <div class="program-card-top" style="background: #9c27b0;"></div>
+      <div class="program-card-body">
+        <div class="icon-wrap" style="background:#f3e5f5;">👩</div>
+        <h3>Women Empowerment</h3>
+        <p>Leadership training, savings groups, and advocacy programmes centring women's voices and rights.</p>
+      </div>
+    </div>
+
+    <div class="program-card">
+      <div class="program-card-top" style="background: #f44336;"></div>
+      <div class="program-card-body">
+        <div class="icon-wrap" style="background:#ffebee;">💧</div>
+        <h3>Clean Water</h3>
+        <p>Borehole installation and water hygiene education bringing safe water to rural households.</p>
+      </div>
+    </div>
+
+    <div class="program-card">
+      <div class="program-card-top" style="background: #ff9800;"></div>
+      <div class="program-card-body">
+        <div class="icon-wrap" style="background:#fff3e0;">🌍</div>
+        <h3>Environment</h3>
+        <p>Tree planting, land restoration, and climate-resilient farming practices protecting tomorrow's resources.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-header">
+    <span class="section-tag">Stories</span>
+    <h2 class="section-title">Voices from the Community</h2>
+  </div>
+  <div class="testimonials-grid">
+
+    <div class="testimonial-card">
+      <p>"The scholarship program changed everything for my daughter. She is now in secondary school and dreams of becoming a doctor. We are forever grateful."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">NK</div>
+        <div>
+          <div class="author-name">Nakato Kisakye</div>
+          <div class="author-role">Parent, Kabukye Village</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <p>"Through the women's savings group I started a small business. I can now pay school fees and feed my family without depending on anyone."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">AM</div>
+        <div>
+          <div class="author-name">Aisha Mukasa</div>
+          <div class="author-role">Entrepreneur &amp; Program Beneficiary</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <p>"The clean water borehole has reduced waterborne illness in our village by so much. Children no longer miss school because of sickness."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">JO</div>
+        <div>
+          <div class="author-name">James Okiror</div>
+          <div class="author-role">Village Health Worker</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GET INVOLVED -->
+<section class="get-involved">
+  <span class="section-tag" style="color:var(--gold);">Get Involved</span>
+  <h2 class="section-title">Join Us in Making a Difference</h2>
+  <p class="section-sub">Whether you donate, volunteer, or spread the word — every action counts toward a stronger community.</p>
+  <div class="involve-grid">
+    <div class="involve-card">
+      <span class="icon">💛</span>
+      <h3>Donate</h3>
+      <p>Your gift funds programs that change lives every day.</p>
+    </div>
+    <div class="involve-card">
+      <span class="icon">🙋</span>
+      <h3>Volunteer</h3>
+      <p>Share your skills and time with communities that need them.</p>
+    </div>
+    <div class="involve-card">
+      <span class="icon">📢</span>
+      <h3>Advocate</h3>
+      <p>Amplify our mission by sharing stories and raising awareness.</p>
+    </div>
+    <div class="involve-card">
+      <span class="icon">🤝</span>
+      <h3>Partner</h3>
+      <p>Organisations and businesses can partner with us for impact.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <span class="section-tag">Contact Us</span>
+      <h3>Get in Touch</h3>
+      <p>Whether you have questions, want to partner, or are ready to donate — we'd love to hear from you.</p>
+      <br />
+      <div class="contact-detail"><span class="ci">📍</span> Kabukye, Kiboga District, Uganda</div>
+      <div class="contact-detail"><span class="ci">📧</span> info@kabukyetrust.org</div>
+      <div class="contact-detail"><span class="ci">📞</span> +256 700 000 000</div>
+    </div>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Your name" required />
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="you@example.com" required />
+      </div>
+      <div class="form-group">
+        <label for="subject">I want to…</label>
+        <select id="subject">
+          <option value="">Select a reason</option>
+          <option>Donate</option>
+          <option>Volunteer</option>
+          <option>Partner with Kabukye Trust</option>
+          <option>Learn more about programs</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Tell us how we can help…"></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-mark">KT</div>
+      <p>Kabukye Trust is a community-led organisation dedicated to sustainable development, education, and health in Kiboga District, Uganda.</p>
+    </div>
+    <div>
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#programs">Education</a></li>
+        <li><a href="#programs">Health</a></li>
+        <li><a href="#programs">Livelihoods</a></li>
+        <li><a href="#programs">Clean Water</a></li>
+        <li><a href="#programs">Women Empowerment</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Organisation</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#impact">Our Impact</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">Annual Reports</a></li>
+        <li><a href="#">News</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Get Involved</h4>
+      <ul>
+        <li><a href="#contact">Donate</a></li>
+        <li><a href="#contact">Volunteer</a></li>
+        <li><a href="#contact">Partner</a></li>
+        <li><a href="#contact">Advocate</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Kabukye Trust. All rights reserved.</span>
+    <span>Registered Charity &middot; Kiboga District, Uganda</span>
+  </div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    btn.textContent = 'Message Sent!';
+    btn.style.background = '#52b788';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Send Message';
+      btn.style.background = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>
